@@ -1,0 +1,137 @@
+{% extends 'core/index.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Details Board</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .board {
+            display: flex;
+            gap: 20px;
+            margin: 20px;
+            flex-wrap: wrap;
+            color: red;
+        }
+        .column {
+            flex: 1;
+            min-width: 300px;
+        }
+        .card-task {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .card-task:hover {
+            transform: scale(1.02);
+        }
+    </style> 
+</head>
+<body>
+    <div class="container mt-4">
+
+        <!-- TASK CARD -->
+        <div class="card mb-3 card-task shadow-sm">
+            <div class="card-body">
+                <!-- Due date -->
+                <small class="text-muted float-start text-danger">
+                    Due: {{ task.due_date|date:"M d, Y" }}
+                </small>
+    
+                <!-- Task title -->
+                <h5 class="card-title mt-3">{{ task.title }}</h5>
+    
+                <!-- Assigned file -->
+                {% if task.pdf_file %}
+                <p>
+                    <a href="{{ task.pdf_file.url }}" target="_blank">📄 View Assigned File</a>
+                </p>
+                {% endif %}
+    
+                <!-- Task description -->
+                <p>{{ task.description }}</p>
+    
+                <!-- Resource link -->
+                {% if task.resource_link %}
+                <a href="{{ task.resource_link }}" target="_blank">🔗 Resource Link</a>
+                {% endif %}
+            </div>
+        </div>
+    
+        <!-- USER UPDATE FORM -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h6 class="mb-3">Submit Your Update</h6>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+    
+                    <!-- Status -->
+                    <!-- <div class="mb-3">
+                        <label class="form-label">Update Status</label>
+                        <select name="status" class="form-select">
+                            <option value="pending" {% if task.status == 'pending' %}selected{% endif %}>Pending</option>
+                            <option value="in_progress" {% if task.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                            <option value="completed" {% if task.status == 'completed' %}selected{% endif %}>Completed</option>
+                        </select>
+                    </div> -->
+    
+                    <!-- Work Update -->
+                    <div class="mb-3">
+                        <label class="form-label">Your Work / Update</label>
+                        <textarea name="des" class="form-control" rows="3" placeholder="Describe your progress..."></textarea>
+                    </div>
+    
+                    <!-- Comment -->
+                    <div class="mb-3">
+                        <label class="form-label">Comment</label>
+                        <textarea name="comment" class="form-control" placeholder="Add a comment..."></textarea>
+                    </div>
+    
+                    <!-- File Upload -->
+                    <div class="mb-3">
+                        <label class="form-label">Upload Work (File)</label>
+                        <input type="file" name="file" class="form-control">
+                    </div>
+    
+                    <!-- Submit -->
+                    <button type="submit" class="btn btn-primary w-100">
+                        Save Progress
+                    </button>
+                </form>
+            </div>
+        </div>
+    
+        <!-- TASK UPDATES FEED -->
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="mb-3">All Updates</h6>
+                {% for update in updates %}
+                <div class="mb-3 p-2 border rounded">
+                    <p class="mb-1"><strong>{{ update.user.username }}</strong> 
+                    <small class="text-muted">{{ update.created_at|date:"M d, Y H:i" }}</small></p>
+                    {% if update.des %}
+                    <p><strong>Work:</strong> {{ update.des }}</p>
+                    {% endif %}
+                    {% if update.comment %}
+                    <p><strong>Comment:</strong> {{ update.comment }}</p>
+                    {% endif %}
+                    {% if update.file %}
+                    <p>File: <a href="{{ update.file.url }}" target="_blank">{{ update.file.name }}</a></p>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <p class="text-muted">No updates submitted yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    
+    </div>
+    
+        </div>
+    </div>
+    <a href="{% url 'task' %}" class="btn btn-secondary mt-3">Back to Task List</a>
+</div>
+{% endblock %}

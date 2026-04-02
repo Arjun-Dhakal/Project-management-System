@@ -1,0 +1,46 @@
+{% extends 'core/index.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Task Updates for: {{ task.title }}</h2>
+
+    <!-- Feedback Form -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="des" class="form-label">Description</label>
+                    <textarea class="form-control" id="des" name="des" rows="2"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="comment" class="form-label">Comment</label>
+                    <textarea class="form-control" id="comment" name="comment" rows="2"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="file" class="form-label">Attach File (Optional)</label>
+                    <input class="form-control" type="file" id="file" name="file">
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Update</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Display Updates -->
+    <h4>All Updates</h4>
+    <div class="list-group">
+        {% for update in updates %}
+        <div class="list-group-item">
+            <p><strong>{{ update.user.username }}</strong> <small class="text-muted">{{ update.created_at|date:"M d, Y H:i" }}</small></p>
+            <p>{{ update.des }}</p>
+            <p>{{ update.comment }}</p>
+            {% if update.file %}
+                <p>File: <a href="{{ update.file.url }}" target="_blank">{{ update.file.name|basename }}</a></p>
+            {% endif %}
+        </div>
+        {% empty %}
+        <p>No updates yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,137 @@
+
+ .calendar-container{
+    margin-left:150px;
+    padding:30px;
+    justify-content:center;
+    list-style: inside;
+
+}
+
+.calendar{
+    width:100%;
+    max-width:1200px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header h3{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.header button{
+    padding:10px 15px;
+    border:none;
+    background:#007bff;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.header button:hover{
+    background:#0056b3;
+}
+
+.days{
+    display:grid;
+    grid-template-columns: repeat(7,1fr);
+    margin-top:20px;
+    font-weight:bold;
+    text-align:center;
+    font-size:18px;
+}
+
+.dates{
+    display:grid;
+    grid-template-columns: repeat(7,1fr);
+    margin-top:15px;
+}
+
+.date{
+    height:90px;              /* BIG BOX */
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.date:hover{
+    background:#f1f1f1;
+    cursor:pointer;
+}
+
+.today{
+    background:#007bff;
+    color:white;
+    border-radius:50%;
+    width:50px;
+    height:50px;
+    margin:auto;
+}
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px){
+
+.calendar-container{
+    margin-left:0;   /* remove sidebar gap */
+    padding:10px;
+}
+
+.calendar{
+    width:100%;
+    padding:15px;
+}
+
+.header h3{
+    font-size:20px;
+}
+
+.header button{
+    padding:6px 10px;
+    font-size:14px;
+}
+
+.days{
+    font-size:14px;
+}
+
+.date{
+    height:60px;        /* smaller boxes */
+    font-size:14px;
+}
+
+.today{
+    width:35px;
+    height:35px;
+    font-size:14px;
+}
+}
+
+
+/* EXTRA SMALL DEVICES (phones) */
+@media (max-width: 480px){
+
+.header{
+    flex-direction:column;
+    gap:10px;
+}
+
+.header h3{
+    font-size:18px;
+}
+
+.date{
+    height:50px;
+    font-size:13px;
+}
+
+.days{
+    font-size:12px;
+}
+}
+

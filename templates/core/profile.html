@@ -1,0 +1,37 @@
+{% extends 'core/index.html' %}
+{% load static %}
+
+{% block content %}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<link href="{% static 'css/User/profile.css' %}" rel="stylesheet">
+
+<div class="profile-container">
+  <div class="row align-items-center">
+    <!-- User Details -->
+    <div class="col-12 col-md-8 order-2 order-md-1">
+      <p><strong>Full Name:</strong> {{ user.profile.name|default:"-" }}</p>
+      <p><strong>Email:</strong> {{ user.email|default:"-" }}</p>
+      <p><strong>Date of Birth:</strong> 
+        {% if user.profile.dob %}
+          <span class="dob-badge">{{ user.profile.dob|date:"F j, Y" }}</span>
+        {% else %}
+          -
+        {% endif %}
+      </p>
+      <p><strong>Bio:</strong><br> {{ user.profile.bio|default:"No bio available." }}</p>
+      <a href="{% url 'update_profile' %}" class="edit-btn">Update Profile</a>
+    </div>
+
+    <!-- Profile Image -->
+    <div class="col-12 col-md-4 text-center mb-3 mb-md-0 order-1 order-md-2">
+      <img 
+        src="{% if user.profile.profile_pic %}{{ user.profile.profile_pic.url }}{% else %}{% static 'image/image.png' %}{% endif %}" 
+        alt="Profile Image" 
+        class="profile-img">
+    </div>
+  </div>
+</div>
+
+{% endblock %}

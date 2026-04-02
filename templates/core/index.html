@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TaskHub Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Your CSS -->
+<link href="{% static 'css/User/index.css' %}" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- Mobile Navbar -->
+<nav class="navbar navbar-dark bg-dark d-md-none">
+    <div class="container-fluid">
+        <button class="btn btn-outline-light" onclick="toggleSidebar()">☰</button>
+        <span class="navbar-brand">TaskHub</span>
+    </div>
+</nav>
+
+<div class="overlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <a href="{% url 'home' %}">taskhub</a>
+    </div>
+
+    <div class="menu mt-4">
+        <a href="{% url 'home' %}">🏠 Home</a>
+        <a href="{% url 'task' %}">✔ My Tasks</a>
+        <a href="{% url 'calendar' %}">📅 Calendar</a>
+        <a href="{% url 'activity' %}">👤 Activity Log</a>
+    </div>
+
+    <hr>
+
+    <h6>Projects</h6>
+
+    <div class="menu">
+        <a href="#">Yellow Branding</a>
+        <a href="#">Web Design</a>
+        <a href="#">Mobile App</a>
+    </div>
+
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<script>
+function toggleSidebar(){
+    document.getElementById("sidebar").classList.toggle("active");
+    document.querySelector(".overlay").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

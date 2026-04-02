@@ -1,0 +1,42 @@
+
+body{
+    background:#f5f7f9;
+    font-family:Arial, Helvetica, sans-serif;
+}
+/* FIXED: works with sidebar */
+.main{
+    margin-left:100px;
+    padding:20px;
+}
+/* Mobile Fix */
+@media(max-width:768px){
+    .main{
+        margin-left:0;
+        padding:15px;
+    }
+}
+.card-box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+.task-list .list-group-item{
+    border:none;
+    border-bottom:1px solid #eee;
+}
+.task-list .list-group-item:last-child{
+    border-bottom:none;
+}
+.empty-task{
+    height:150px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#999;
+}
+.topbar {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}

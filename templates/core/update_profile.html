@@ -1,0 +1,142 @@
+{% load static %}
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+<body class="bg-light">
+  <style>
+    .center-wrapper {
+      min-height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f8f9fa;
+    }
+
+    .profile-card {
+      border-radius: 15px;
+      overflow: hidden;
+      border: none;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .profile-img-container {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      margin: 0 auto;
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #0dcaf0;
+    }
+
+    .form-control:focus {
+      border-color: #0dcaf0;
+      box-shadow: 0 0 0 0.25rem rgba(13, 202, 240, 0.25);
+    }
+
+    .btn-update {
+      background-color: #0dcaf0;
+      border: none;
+      padding: 10px 25px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-update:hover {
+      background-color: #0ba8c8;
+      transform: translateY(-2px);
+    }
+
+    .form-label {
+      font-weight: 500;
+      color: #495057;
+    }
+  </style>
+
+  <div class="center-wrapper">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="profile-card card shadow-lg">
+            <div class="card-body p-4 p-md-5">
+              <h1 class="text-center fw-bold mb-4" style="color: #0dcaf0;">
+                <i class="fas fa-user-edit me-2"></i>Update Profile
+              </h1>
+
+              <div class="row align-items-center">
+                <!-- Profile Image Column -->
+                <div class="col-md-4 text-center mb-4 mb-md-0">
+                  <div class="profile-img-container mb-3">
+                    <img src="{% if profile.profile_pic %}{{ profile.profile_pic.url }}{% else %}{% static 'image/image.png' %}{% endif %}" alt="Profile Image" class="profile-img">
+                  </div>
+                  <div class="d-grid gap-2">
+                    <label for="id_profile_pic" class="btn btn-outline-info btn-sm">
+                        <i class="fas fa-camera me-1"></i> Change Photo
+                      </label>
+                  </div>
+                </div>
+
+                <!-- Form Column -->
+                <div class="col-md-8">
+                  <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                      <label for="id_bio" class="form-label">Bio</label>
+                      {{ form.bio }}
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="id_picture" class="form-label">Profile Picture</label>
+                      {{ form.profile_pic }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        {{ form.name }}
+                      </div>
+                      
+                      <div class="mb-3">
+                        <label class="form-label">Date of Birth</label>
+                        {{ form.dob }}
+                      </div>
+                    {% if form.errors %}
+                    <div class="alert alert-danger mt-3">
+                      <ul class="mb-0">
+                        {% for field in form %}
+                        {% for error in field.errors %}
+                        <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                        {% endfor %}
+                        {% endfor %}
+                        {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                      </ul>
+                    </div>
+                    {% endif %}
+
+
+                    <div class="d-grid">
+                      <button type="submit" class="btn btn-update mt-3">
+                        <i class="fas fa-save me-1"></i> Update Profile
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

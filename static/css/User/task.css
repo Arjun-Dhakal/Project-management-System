@@ -1,0 +1,195 @@
+/* Top Navigation */
+.top-nav {
+    background: linear-gradient(90deg, #2c3e50, #1a252f);
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 15px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #3498db;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #3498db;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Projects Section */
+.projects-section {
+    background-color: #34495e;
+    padding: 15px 30px;
+    color: white;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.projects-title {
+    font-size: 18px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.project-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ecf0f1;
+    padding: 5px 0;
+}
+
+.project-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #f1c40f;
+    border-radius: 50%;
+}
+
+/* Board Layout */
+.board {
+    display: flex;
+    gap: 20px;
+    margin-inline-start: 10px;
+    overflow-x: auto;
+}
+
+/* Column */
+.column {
+    background: #f4f5f7;
+    border-radius: 12px;
+    padding: 15px;
+    width: 300px;
+    flex-shrink: 0;
+    min-height: 400px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.column:hover {
+    transform: translateY(-3px);
+}
+
+/* Column Header */
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.column-header h5 {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Add Button */
+.add-btn {
+    background: #e9ecef;
+    border: none;
+    color: #6c757d;
+    font-size: 18px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-btn:hover {
+    background: #0d6efd;
+    color: white;
+}
+
+/* Task Card */
+.card-task {
+    background: white;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: grab;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    border: 1px solid #ddd;
+    transition: 0.2s;
+    margin-bottom: 10px;
+}
+
+.card-task a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.card-task:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+}
+
+/* Empty Message */
+.empty-message {
+    color: #999;
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Footer */
+footer {
+    background: #1a252f;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    font-size: 14px;
+}
+
+/* Main Content */
+.main-content {
+    padding: 20px;
+    padding-bottom: 70px;
+    margin-left: 150px;
+}
+
+/* Scrollbar (Optional - Modern UI) */
+.board::-webkit-scrollbar {
+    height: 8px;
+}
+
+.board::-webkit-scrollbar-thumb {
+    background: #bbb;
+    border-radius: 10px;
+}
+
+.board::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}   

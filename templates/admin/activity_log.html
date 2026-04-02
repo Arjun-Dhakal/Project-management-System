@@ -1,0 +1,192 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css"/>
+
+<!-- jQuery + DataTables -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<style>
+    body {
+        background: #f4f6f9;
+    }
+
+    .card-custom {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        padding: 20px;
+        background: white;
+    }
+
+    .header-title {
+        font-weight: 600;
+        background: linear-gradient(45deg, #007bff, #00c6ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    table.dataTable {
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: linear-gradient(45deg, #343a40, #212529);
+        color: white;
+    }
+
+    thead th {
+        border: none !important;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+    }
+
+    tbody tr {
+        transition: all 0.2s ease;
+    }
+
+    tbody tr:hover {
+        background-color: #f1f7ff;
+        transform: scale(1.01);
+    }
+
+    td {
+        vertical-align: middle !important;
+        font-size: 14px;
+    }
+
+    .btn-view {
+        background: linear-gradient(45deg, #17a2b8, #00d4ff);
+        border: none;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        transition: 0.3s;
+    }
+
+    .btn-view:hover {
+        transform: scale(1.1);
+        background: linear-gradient(45deg, #138496, #00bcd4);
+    }
+
+    .badge-user {
+        background: #007bff;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    .no-file {
+        color: #999;
+        font-style: italic;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        border-radius: 20px;
+        padding: 5px 10px;
+        border: 1px solid #ccc;
+    }
+
+    .dataTables_wrapper .dataTables_length select {
+        border-radius: 10px;
+        padding: 3px 5px;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <div class="card-custom">
+
+        <h3 class="mb-4 text-center header-title">📊 Task Updates Dashboard</h3>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle text-center" id="myTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>User</th>
+                        <th>Comment</th>
+                        <th>Description</th>
+                        <th>File</th>
+                        <th>Updated At</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for update in task_updates %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+
+                        <!-- User -->
+                        <td>
+                            <span class="badge-user">
+                                {{ update.user.username }}
+                            </span>
+                        </td>
+
+                        <!-- Comment -->
+                        <td>{{ update.comment|default:"-" }}</td>
+
+                        <!-- Description -->
+                        <td>{{ update.des|default:"-" }}</td>
+
+                        <!-- File -->
+                        <td>
+                            {% if update.file %}
+                                <a href="{{ update.file.url }}" target="_blank" class="btn btn-view">
+                                    📄 View
+                                </a>
+                            {% else %}
+                                <span class="no-file">No File</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- Date -->
+                        <td>
+                            <small class="text-muted">
+                                {{ update.created_at|date:"M d, Y H:i" }}
+                            </small>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-muted">No updates found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#myTable').DataTable({
+            pageLength: 10,
+            ordering: true,
+            searching: true,
+            responsive: true,
+            lengthMenu: [5, 10, 25, 50],
+            language: {
+                search: "🔍 Search:",
+                lengthMenu: "Show _MENU_ entries",
+                zeroRecords: "No matching records found",
+                info: "Showing _START_ to _END_ of _TOTAL_ entries",
+                paginate: {
+                    next: "➡",
+                    previous: "⬅"
+                }
+            }
+        });
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,102 @@
+
+
+  {% load static %}
+
+  <!-- FontAwesome -->
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="{% static 'css/auth/register.css' %}" rel="stylesheet">
+  </head>
+  
+  <body>
+  
+  <div class="card-container">
+  
+    <!-- Left Image --> 
+  
+    <div class="image-section">
+      <img src="{% static 'image/a.png' %}" alt="Register Image">
+      <div class="overlay-text">Join Us 🚀</div>
+    </div>
+  
+    <!-- Right Form -->
+  
+    <div class="register-card">
+      <h2 class="heading">Create Account</h2>
+  <!-- Messages -->
+  <div class="messages">
+    {% if messages %}
+      {% for message in messages %}
+        <p class="{% if message.tags %}{{ message.tags }}{% endif %}">
+          {{ message }}
+        </p>
+      {% endfor %}
+    {% endif %}
+  </div>
+  
+  <!-- Form -->
+  <form method="POST">
+    {% csrf_token %}
+  
+    <div class="input-field">
+      <input type="text" name="user_name" required>
+      <label>User Name</label>
+    </div>
+  
+    <div class="input-field">
+      <input type="email" name="email" required>
+      <label>Email</label>
+    </div>
+  
+    <div class="input-field">
+      <input type="password" name="password" required>
+      <label>Password</label>
+    </div>
+  
+    <div class="input-field">
+      <input type="password" name="password2" required>
+      <label>Confirm Password</label>
+    </div>
+  
+    <div class="input-field">
+      <select name="role" required>
+        <option value=""></option>
+        <option value="Admin">Admin</option>
+        <option value="Developer">Developer</option>
+        <option value="Project_Manager">Project Manager</option>
+      </select>
+      <label>Role</label>
+    </div>
+  
+    <button class="btn" type="submit">Register</button>
+  
+    <p class="no-account">
+      Already have an account?
+      <a class="link" href="{% url 'login' %}">Login</a>
+    </p>
+  
+    <!-- Social Login -->
+    <div class="divider">
+      <span>OR</span>
+    </div>
+  
+    <a href="#" class="social-btn google">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" width="18">
+      Continue with Google
+    </a>
+  
+    <a href="#" class="social-btn apple">
+      <i class="fab fa-apple"></i>
+      Continue with Apple
+    </a>
+  
+  </form>
+    </div>
+  
+  </div>
+  
+  </body>
+  </html>
+<script>
+  var notification = alertify.notify('sample', 'success', 5, function(){  console.log('dismissed'); });
+</script>
