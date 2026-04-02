@@ -359,7 +359,7 @@ def task_detail_view(request, task_id):
 
     if request.method == 'POST':
         # status = request.POST.get('status')
-        des = request.POST.get('des')
+        description = request.POST.get('description')
         comment = request.POST.get('comment')
         file = request.FILES.get('file')
 
@@ -367,7 +367,7 @@ def task_detail_view(request, task_id):
         Task_upadate.objects.create(
             task=task,
             user=request.user,
-            des=des,
+            description=description,
             comment=comment,
             file=file,
            
