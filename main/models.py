@@ -3,8 +3,6 @@ from django_ckeditor_5.fields import CKEditor5Field
 from django.utils import timezone
 from django.contrib.auth.models import AbstractUser
 
-
-
 class CustomUser(AbstractUser):
     ROLE_CHOICE=[
         ('Admin','Admin'),
@@ -15,7 +13,7 @@ class CustomUser(AbstractUser):
 
     def __str__(self):
         return f"{self.username} ({self.role})"
-    
+      
 # class UserSection(models.Model):
 #     user=models.ForeignKey(CustomUser,on_delete=models.CASCADE)
 #     login_time=models.DateTimeField()
@@ -113,11 +111,4 @@ class Task_upadate(models.Model):
 
     def __str__(self):
         return self.comment
-
-
-
-    
-
-
-
     
