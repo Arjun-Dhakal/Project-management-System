@@ -1,97 +1,134 @@
 {% extends 'admin/base.html' %}
+{% load static %}
+
 {% block content %}
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
 <style>
-
-.page-title{
-    font-weight:600;
-    margin-bottom:20px;
+.project-card {
+    transition: all 0.3s ease;
+    border-radius: 0.7rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    height: 100%;
 }
 
-.add-btn{
-    margin-bottom:20px;
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
 }
 
-.table-container{
-    background:white;
-    padding:25px;
-    border-radius:8px;
-    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+.progress {
+    height: 8px;
+    border-radius: 4px;
 }
 
-table{
-    width:100%;
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
 }
-
-th{
-    background:#f8f9fa;
-}
-
-td,th{
-    vertical-align:middle;
-}
-
 </style>
 
-<div class="container mt-4">
+<div class="container py-4">
 
-    <div class="d-flex justify-content-between align-items-center">
-        <h2 class="page-title">Project List</h2>
-
-        <a href="{% url 'add_project' %}" class="btn btn-primary add-btn">
-            + Add New Project
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">📁 Project Management</h2>
+        <a href="{% url 'add_project' %}" class="btn btn-primary">
+            + Add Project
         </a>
     </div>
 
-    <div class="table-container">
+    <!-- Projects -->
+    <div class="row g-4">
 
-        <table class="table table-bordered table-hover">
+        {% for project in projects %}
+        <div class="col-md-6 col-lg-4">
 
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Project Name</th>
-                    <th>Description</th>
-                    <th>Created At</th>
-                    <th width="150">Action</th>
-                </tr>
-            </thead>
+            <div class="card project-card">
 
-            <tbody>
+                <!-- Header -->
+                <div class="card-header d-flex justify-content-between align-items-center">
 
-            {% for project in projects %}
-            <tr>
-                <td>{{ forloop.counter }}</td>
-                <td>{{ project.name }}</td>
-                <td>{{ project.description }}</td>
-                <td>{{ project.created_at|date:"M d, Y" }}</td>
+                    <h5 class="mb-0">
+                        <span class="status-dot"
+                            style="background:
+                            {% if project.status == 'PLANNED' %}#6c757d
+                            {% elif project.status == 'IN_PROGRESS' %}#0d6efd
+                            {% elif project.status == 'COMPLETED' %}#198754
+                            {% elif project.status == 'ON_HOLD' %}#ffc107
+                            {% else %}#dc3545{% endif %}">
+                        </span>
 
-                <td>
+                        {{ project.name }}
+                    </h5>
 
-                    <a href="{% url 'update_project' project.id %}" class="btn btn-sm btn-warning">
-                        Update
+                    <span class="badge
+                        {% if project.status == 'PLANNED' %}bg-secondary
+                        {% elif project.status == 'IN_PROGRESS' %}bg-primary
+                        {% elif project.status == 'COMPLETED' %}bg-success
+                        {% elif project.status == 'ON_HOLD' %}bg-warning
+                        {% else %}bg-danger{% endif %}">
+                        {{ project.status }}
+                    </span>
+
+                </div>
+
+                <!-- Body -->
+                <div class="card-body">
+
+                    <p class="text-muted">
+                        {{ project.description|truncatechars:120 }}
+                    </p>
+
+                    <!-- Progress -->
+                    <div class="mb-3">
+                        <small class="text-muted">Progress</small>
+
+                        <div class="progress mt-1">
+                            <div class="progress-bar"
+                                 style="width: {{ project.progress|default:0 }}%;">
+                            </div>
+                        </div>
+
+                        <small class="text-muted">
+                            {{ project.progress|default:0 }}%
+                        </small>
+                    </div>
+
+                    <!-- Info -->
+                    <p class="mb-1">
+                        📅 {{ project.created_at|date:"M d, Y" }}
+                    </p>
+
+                </div>
+
+                <!-- Footer -->
+                <div class="card-footer d-flex justify-content-between">
+
+                    <a href="{% url 'update_project' project.id %}"
+                       class="btn btn-sm btn-warning">
+                        Edit
                     </a>
 
-                    <a href="{% url 'delete_project' project.id %}" 
+                    <a href="{% url 'delete_project' project.id %}"
                        class="btn btn-sm btn-danger"
-                       onclick="return confirm('Are you sure you want to delete this project?');">
+                       onclick="return confirm('Delete this project?');">
                         Delete
                     </a>
 
-                </td>
-            </tr>
+                </div>
 
-            {% empty %}
-            <tr>
-                <td colspan="5" class="text-center">No Projects Found</td>
-            </tr>
-            {% endfor %}
+            </div>
 
-            </tbody>
+        </div>
 
-        </table>
+        {% empty %}
+        <div class="col-12 text-center">
+            <h5>No Projects Found</h5>
+        </div>
+        {% endfor %}
 
     </div>
 

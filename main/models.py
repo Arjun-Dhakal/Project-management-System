@@ -1,6 +1,7 @@
 from django.db import models
 from django_ckeditor_5.fields import CKEditor5Field
 from django.utils import timezone
+from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 
 class CustomUser(AbstractUser):
@@ -61,12 +62,18 @@ class Task(models.Model):
     ]
     project=models.ForeignKey("Project", on_delete=models.CASCADE,null=True)
     title=models.CharField(max_length=250)
-    description =CKEditor5Field('Text', config_name='default',null=True,blank=True)
+    description =CKEditor5Field( config_name='default',null=True,blank=True)
     status=models.CharField(max_length=250,choices=STATUS_CHOICES)
     developer=models.ForeignKey("CustomUser",on_delete=models.CASCADE)
     resource_link = models.URLField(blank=True, null=True)
     pdf_file = models.FileField(upload_to='pdfs/',blank=True, null=True)
     due_date=models.DateField(default=timezone.now)
+    assignee = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='assigned_tasks')
     created_at = models.DateTimeField(auto_now_add=True)
     completed_at = models.DateTimeField(null=True, blank=True)
     def __str__(self):
@@ -101,14 +108,53 @@ class Profile(models.Model):
     def __str__(self):
         return self.name
 
-class Task_upadate(models.Model):
+class Task_update(models.Model):
     task=models.ForeignKey(Task,on_delete=models.CASCADE)
     user = models.ForeignKey(CustomUser, on_delete=models.CASCADE) 
     comment=CKEditor5Field('Text', config_name='default',null=True,blank=True)
-    description = CKEditor5Field('Text', config_name='default',null=True,blank=True)
+    description = CKEditor5Field(config_name='default',null=True,blank=True)
     file = models.FileField(upload_to='task_files/', null=True, blank=True)
     created_at=models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return self.comment
+
+class TaskAssignee(models.Model):
+    """
+    Intermediate model to support multiple assignees with extra info
+    """
+    task = models.ForeignKey(
+        Task,
+        on_delete=models.CASCADE,
+        related_name='task_assignees'
+    )
     
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='task_assignees'
+    )
+    
+    assigned_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='task_assignments_created'
+    )
+    
+    assigned_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['task', 'user'],
+                name='unique_task_user'
+            )
+        ]
+        verbose_name = 'Task Assignee'
+        verbose_name_plural = 'Task Assignees'
+
+    def __str__(self):
+        name = self.user.get_full_name() or self.user.username
+        return f"{self.task.title} - {name}"

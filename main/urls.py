@@ -4,7 +4,7 @@ from .views import *
 
 urlpatterns = [
     path('index/',index,name="index"),
-    path('',register,name='register'),
+    path('register/',register,name='register'),
     path('login/',log_in,name='login'),
     path('task_list/',task_list,name='task_list'),
     # path('tasks/<int:id>/',task_detail, name='task_detail'),
@@ -30,4 +30,6 @@ urlpatterns = [
 
     # # Reset success
     # path('reset-complete/', CustomPasswordResetCompleteView.as_view(), name='password_reset_complete'),
+
+    path('',landing,name='landing')
 ]

@@ -4,7 +4,7 @@ from .views import *
 urlpatterns = [
     path('',dash,name='dash'),
     path('tasklist',task_list,name='tasklist'),
-    path('taskadd/',add_task,name='taskadd'),
+    path('taskadd/',create_task,name='taskadd'),
     path('taskupdate/<int:id>/',update_task,name='updatetask'),
     path('taskdelete/<int:id>/',delete_task,name='taskdelete'),
     path('project/',project,name='project'),

@@ -121,22 +121,27 @@
                 <tbody>
                     {% for update in task_updates %}
                     <tr>
+                    
                         <td>{{ forloop.counter }}</td>
-
-                        <!-- User -->
+                    
+                        <!-- USER (SAFE) -->
                         <td>
-                            <span class="badge-user">
-                                {{ update.user.username }}
-                            </span>
+                            {% if update.user %}
+                                <span class="badge-user">
+                                    {{ update.user.username|default:"-" }}
+                                </span>
+                            {% else %}
+                                <span class="text-muted">Deleted User</span>
+                            {% endif %}
                         </td>
-
-                        <!-- Comment -->
+                    
+                        <!-- COMMENT -->
                         <td>{{ update.comment|default:"-" }}</td>
-
-                        <!-- Description -->
+                    
+                        <!-- DESCRIPTION -->
                         <td>{{ update.des|default:"-" }}</td>
-
-                        <!-- File -->
+                    
+                        <!-- FILE -->
                         <td>
                             {% if update.file %}
                                 <a href="{{ update.file.url }}" target="_blank" class="btn btn-view">
@@ -146,20 +151,21 @@
                                 <span class="no-file">No File</span>
                             {% endif %}
                         </td>
-
-                        <!-- Date -->
+                    
+                        <!-- DATE -->
                         <td>
-                            <small class="text-muted">
-                                {{ update.created_at|date:"M d, Y H:i" }}
-                            </small>
+                            {% if update.created_at %}
+                                <small class="text-muted">
+                                    {{ update.created_at|date:"M d, Y H:i" }}
+                                </small>
+                            {% else %}
+                                -
+                            {% endif %}
                         </td>
-                    </tr>
-                    {% empty %}
-                    <tr>
-                        <td colspan="6" class="text-muted">No updates found</td>
+                    
                     </tr>
                     {% endfor %}
-                </tbody>
+                    </tbody>
             </table>
         </div>
 

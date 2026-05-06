@@ -4,7 +4,7 @@ import json
 import random
 from django.http import JsonResponse
 from .forms import TaskForm,ProfileForm
-from .models import CustomUser,Task,Project,Profile,Task_upadate
+from .models import CustomUser,Task,Project,Profile,Task_update
 from django.contrib import messages
 from django.contrib.auth import authenticate,login,logout
 from django.core.mail import send_mail
@@ -12,13 +12,6 @@ import uuid
 from django.utils import timezone
 from datetime import timedelta
 from django.contrib.auth.hashers import make_password
-from django.contrib.auth.views import (
-    PasswordResetView,
-    PasswordResetDoneView,
-    PasswordResetConfirmView,
-    PasswordResetCompleteView,
-)
-
 User = get_user_model()
 
 # Create your views here.
@@ -355,7 +348,7 @@ def upadate_profile(request):
     
 def task_detail_view(request, task_id):
     task = get_object_or_404(Task, id=task_id)
-    updates = task.task_upadate_set.all().order_by('-created_at') # get all updates for this task
+    updates = task.task_update_set.all().order_by('-created_at') # get all updates for this task
 
     if request.method == 'POST':
         # status = request.POST.get('status')
@@ -364,7 +357,7 @@ def task_detail_view(request, task_id):
         file = request.FILES.get('file')
 
         # Save the update
-        Task_upadate.objects.create(
+        Task_update.objects.create(
             task=task,
             user=request.user,
             description=description,
@@ -385,3 +378,5 @@ def task_detail_view(request, task_id):
     }
     return render(request, 'core/taskcard.html', context)
 
+def landing(request):
+    return render(request,'core/landingpage.html')

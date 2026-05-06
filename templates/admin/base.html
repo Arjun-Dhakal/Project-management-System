@@ -2,101 +2,482 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Project Manager Dashboard</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <title>Project Manager Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js CSS (optional, for styling) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.css">
 
-<style>
-body{
-    background-color:#f4f6f9;
-    display:flex;
-    flex-direction:column;
-}
+    <style>
+        /* Global Styles */
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+        }
 
-.main-wrapper{
-    flex:9;
-}
+        /* Sidebar Styles - Modern Dark */
+        .sidebar {
+            background: linear-gradient(180deg, #1a2634 0%, #0d131a 100%);
+            color: #e9ecef;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
 
-.sidebar{
-    height:90vh;
-    background:#343a40;
-    color:white;
-}
+        .sidebar h4 {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+            display: inline-block;
+        }
 
-.sidebar a{
-    color:white;
-    text-decoration:none;
-    display:block;
-    padding:10px;
-}
+        .sidebar a {
+            color: #dee2e6;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            margin: 4px 0;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
 
-.sidebar a:hover{
-    background:#495057;
-}
+        .sidebar a i {
+            width: 24px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
 
-.card{
-    border:none;
-    border-radius:9px;
-}
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.12);
+            color: white;
+            transform: translateX(4px);
+        }
 
+        /* Main content area */
+        .main-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
 
+        /* Dashboard Card Styles - matching lead dashboard */
+        .stats-card {
+            border-radius: 1rem;
+            border: none;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.75rem 1.5rem rgba(0,0,0,0.12);
+        }
+        
+        .dashboard-card {
+            border-radius: 1rem;
+            border: none;
+            box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.05);
+            transition: box-shadow 0.2s ease;
+            overflow: hidden;
+        }
 
-footer{
-    background:#afc3d7;
-    color:white;
-    text-align:center;
-}
-</style>
+        .dashboard-card:hover {
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.08);
+        }
+
+        .card-header {
+            background-color: #fff;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            padding: 1rem 1.25rem;
+            font-weight: 600;
+        }
+
+        .card-header h5 {
+            margin-bottom: 0;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .stats-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .stats-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .stats-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            line-height: 1.2;
+        }
+
+        .progress {
+            height: 8px;
+            border-radius: 10px;
+            background-color: #e9ecef;
+        }
+
+        .badge {
+            padding: 0.4rem 0.75rem;
+            font-weight: 500;
+            border-radius: 50rem;
+        }
+
+        .activity-timeline .activity-item {
+            position: relative;
+            padding-bottom: 1.25rem;
+            padding-left: 1.5rem;
+        }
+        
+        .activity-timeline .activity-item:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.25rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--bs-primary);
+            margin-left: -5px;
+        }
+        
+        .activity-timeline .activity-item:after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 1rem;
+            bottom: -0.5rem;
+            width: 2px;
+            background: rgba(13, 110, 253, 0.2);
+            margin-left: -1px;
+        }
+        
+        .activity-timeline .activity-item:last-child:after {
+            display: none;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: rgba(13, 110, 253, 0.05);
+        }
+
+        footer {
+            background: #1e293b;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
 </head>
-
 <body>
 
-<div class="container-fluid main-wrapper">
-<div class="row">
+<div class="container-fluid main-wrapper p-0">
+    <div class="row g-0">
 
-<!-- Sidebar -->
-<div class="col-md-2 sidebar p-3">
-    <h4 class="text-center">Manager</h4>
-    <hr>
+        <!-- Sidebar - Modern Dark -->
+        <div class="col-md-2 sidebar p-3">
+            <div class="text-center mb-4 mt-2">
+                <i class="fas fa-chart-line fa-2x text-white-50 mb-2"></i>
+                <h4 class="mb-0">Manager</h4>
+                <small class="text-white-50">Project Control</small>
+            </div>
+            <hr class="my-3 opacity-25">
 
-    <a href="{% url 'dash' %}">
-        <i class="fas fa-tachometer-alt"></i> Dashboard
-    </a>
-    <a href="{% url 'tasklist' %}">
-        <i class="fas fa-tasks"></i> Tasks
-    </a>
-    <a href="{% url 'project' %}">
-        <i class="fa-solid fa-folder"></i> Project
-    </a>
-    <a href="{% url 'task_update' %}">
-        👤 User Activity Log</a>
-      
-    <a href="{% url 'user_activity' %}">
-        👤 Acess Activity Log</a>
-   
-    <a href="{% url 'logout' %}">
-        <i class="fas fa-sign-out-alt"></i> Logout
-    </a>
+            <a href="{% url 'dash' %}">
+                <i class="fas fa-tachometer-alt"></i> <span>Dashboard</span>
+            </a>
+            <a href="{% url 'tasklist' %}">
+                <i class="fas fa-tasks"></i> <span>Tasks</span>
+            </a>
+            <a href="{% url 'project' %}">
+                <i class="fa-solid fa-folder"></i> <span>Projects</span>
+            </a>
+            <a href="{% url 'task_update' %}">
+                <i class="fas fa-user-clock"></i> <span>User Activity</span>
+            </a>
+            <a href="{% url 'user_activity' %}">
+                <i class="fas fa-fingerprint"></i> <span>Access Logs</span>
+            </a>
+            <hr class="my-3 opacity-25">
+            <a href="{% url 'logout' %}" class="mt-auto">
+                <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+            </a>
+        </div>
 
-</div>
+        <!-- Main Content -->
+        <div class="col-md-10 p-4" style="background-color: #f8fafc;">
+            {% block content %}
+            <!-- Default Dashboard Content will be injected here -->
+            <div class="container-fluid px-0">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-2 pb-3 mb-4 border-bottom">
+                    <h1 class="h3 fw-semibold text-dark">Manager Dashboard</h1>
+                    <div class="btn-toolbar">
+                        <div class="btn-group me-2">
+                            <a href="#" class="btn btn-sm btn-primary rounded-pill px-3">
+                                <i class="fas fa-plus-circle me-1"></i> New Project
+                            </a>
+                            <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                                <i class="fas fa-plus-circle me-1"></i> New Task
+                            </a>
+                        </div>
+                    </div>
+                </div>
 
-<!-- Main Content -->
-<div class="col-md-10 p-4">
-    {% block content %}
-    {% endblock %}
-</div>
+                <!-- Stats Cards Row (example) -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="card stats-card bg-white border-start border-primary border-4 h-100">
+                            <div class="card-body">
+                                <div class="stats-icon bg-primary-subtle text-primary">
+                                    <i class="fas fa-project-diagram"></i>
+                                </div>
+                                <div class="stats-label text-primary">Active Projects</div>
+                                <div class="stats-value">12</div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="stats-trend text-success small">
+                                        <i class="fas fa-chart-line"></i> +2 this month
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-primary rounded-circle">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stats-card bg-white border-start border-success border-4 h-100">
+                            <div class="card-body">
+                                <div class="stats-icon bg-success-subtle text-success">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stats-label text-success">Completed Tasks</div>
+                                <div class="stats-value">84</div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="stats-trend text-success small">
+                                        <i class="fas fa-arrow-up"></i> +23%
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-success rounded-circle">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stats-card bg-white border-start border-warning border-4 h-100">
+                            <div class="card-body">
+                                <div class="stats-icon bg-warning-subtle text-warning">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                </div>
+                                <div class="stats-label text-warning">In Progress</div>
+                                <div class="stats-value">23</div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="stats-trend text-warning small">
+                                        <i class="fas fa-clock"></i> On track
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-warning rounded-circle">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stats-card bg-white border-start border-info border-4 h-100">
+                            <div class="card-body">
+                                <div class="stats-icon bg-info-subtle text-info">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stats-label text-info">Team Members</div>
+                                <div class="stats-value">8</div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="stats-trend text-info small">
+                                        <i class="fas fa-user-plus"></i> Active
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-info rounded-circle">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-</div>
+                <!-- Tasks Overview & Upcoming Deadlines -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <div class="card dashboard-card h-100">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Task Distribution</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="tasksOverviewChart" height="250"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card dashboard-card h-100">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Upcoming Deadlines</h5>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Task</th>
+                                                <th>Project</th>
+                                                <th>Due Date</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Frontend Integration</td>
+                                                <td>CRM System</td>
+                                                <td>Apr 15, 2026</td>
+                                                <td><span class="badge bg-warning text-dark">In Progress</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>API Documentation</td>
+                                                <td>Mobile App</td>
+                                                <td>Apr 18, 2026</td>
+                                                <td><span class="badge bg-secondary">To Do</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>User Testing</td>
+                                                <td>Dashboard Redesign</td>
+                                                <td>Apr 20, 2026</td>
+                                                <td><span class="badge bg-info">Review</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Timeline -->
+                <div class="row g-4">
+                    <div class="col-md-12">
+                        <div class="card dashboard-card">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Recent Activities</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="activity-timeline ps-2">
+                                    <div class="activity-item">
+                                        <div class="d-flex justify-content-between">
+                                            <strong>John Doe</strong>
+                                            <small class="text-muted">2 hours ago</small>
+                                        </div>
+                                        <div>Completed task "Database Migration"</div>
+                                        <div class="mt-1">
+                                            <span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">
+                                                <i class="fas fa-tasks me-1"></i> Project Phoenix
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="d-flex justify-content-between">
+                                            <strong>Sarah Lee</strong>
+                                            <small class="text-muted">5 hours ago</small>
+                                        </div>
+                                        <div>Created new task "Code Review"</div>
+                                        <div class="mt-1">
+                                            <span class="badge bg-info-subtle text-info-emphasis rounded-pill">
+                                                <i class="fas fa-plus-circle me-1"></i> Task #203
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="d-flex justify-content-between">
+                                            <strong>Michael Chen</strong>
+                                            <small class="text-muted">1 day ago</small>
+                                        </div>
+                                        <div>Updated project status to "In Progress"</div>
+                                        <div class="mt-1">
+                                            <span class="badge bg-success-subtle text-success-emphasis rounded-pill">
+                                                <i class="fas fa-project-diagram me-1"></i> E-commerce Platform
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endblock %}
+        </div>
+    </div>
 </div>
 
 <footer>
-    <hr style="border:0.5px solid #555; margin:20px 0;">
-    <p style="text-align:center; margin:0;">
-<p>© 2026 Arjun Dhakal | All Rights Reserved</p>
+    <div class="container-fluid">
+        <hr style="border-color: #334155; margin: 0 0 0.75rem 0;">
+        <p class="mb-0">© 2026 Arjun Dhakal | All Rights Reserved | Project Manager Dashboard</p>
+    </div>
 </footer>
 
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Sample chart initialization - tasks distribution
+        const ctx = document.getElementById('tasksOverviewChart');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['To Do', 'In Progress', 'Review', 'Completed', 'Blocked'],
+                    datasets: [{
+                        data: [12, 23, 8, 42, 5],
+                        backgroundColor: ['#6c757d', '#0d6efd', '#0dcaf0', '#198754', '#dc3545'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+    });
+</script>
+{% block extra_js %}{% endblock %}
 </body>
 </html>
